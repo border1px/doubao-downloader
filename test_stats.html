@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>统计功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #5a6fd8;
+        }
+        .test-button.danger {
+            background: #dc3545;
+        }
+        .test-button.danger:hover {
+            background: #c82333;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 统计功能测试页面</h1>
+    
+    <div class="test-section">
+        <h2>当前统计信息</h2>
+        <div class="stats-display">
+            <div class="stat-card">
+                <div class="stat-number" id="totalDownloads">0</div>
+                <div class="stat-label">总下载数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayDownloads">0</div>
+                <div class="stat-label">今日下载</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="weekDownloads">0</div>
+                <div class="stat-label">本周下载</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="monthDownloads">0</div>
+                <div class="stat-label">本月下载</div>
+            </div>
+        </div>
+        <button class="test-button" onclick="refreshStats()">刷新统计</button>
+    </div>
+
+    <div class="test-section">
+        <h2>测试功能</h2>
+        <p>点击下面的按钮来测试统计功能：</p>
+        <button class="test-button" onclick="simulateDownload()">模拟下载</button>
+        <button class="test-button" onclick="checkStorage()">检查存储</button>
+        <button class="test-button" onclick="testBackgroundScript()">测试后台脚本</button>
+        <button class="test-button danger" onclick="clearStats()">清除统计</button>
+    </div>
+
+    <div class="test-section">
+        <h2>存储信息</h2>
+        <div id="storageInfo">
+            <div class="status info">点击"检查存储"查看详细信息</div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>测试结果</h2>
+        <div id="testResults">
+            <div class="status info">等待测试...</div>
+        </div>
+    </div>
+
+    <script>
+        // 刷新统计信息
+        function refreshStats() {
+            chrome.storage.local.get([
+                'totalDownloads',
+                'todayDownloads', 
+                'weekDownloads',
+                'monthDownloads'
+            ], (result) => {
+                document.getElementById('totalDownloads').textContent = result.totalDownloads || 0;
+                document.getElementById('todayDownloads').textContent = result.todayDownloads || 0;
+                document.getElementById('weekDownloads').textContent = result.weekDownloads || 0;
+                document.getElementById('monthDownloads').textContent = result.monthDownloads || 0;
+                
+                const results = document.getElementById('testResults');
+                results.innerHTML = '<div class="status success">✅ 统计信息已刷新</div>';
+            });
+        }
+
+        // 模拟下载
+        function simulateDownload() {
+            const results = document.getElementById('testResults');
+            
+            // 发送下载消息到background script
+            chrome.runtime.sendMessage({
+                action: 'downloadImage',
+                url: 'https://picsum.photos/400/300?random=' + Date.now(),
+                filename: 'test_image_' + Date.now() + '.jpg',
+                downloadPath: 'test'
+            }, (response) => {
+                if (response && response.success) {
+                    results.innerHTML = '<div class="status success">✅ 模拟下载成功，统计应该已更新</div>';
+                    // 延迟刷新统计
+                    setTimeout(refreshStats, 1000);
+                } else {
+                    results.innerHTML = '<div class="status error">❌ 模拟下载失败: ' + (response?.error || '未知错误') + '</div>';
+                }
+            });
+        }
+
+        // 检查存储
+        function checkStorage() {
+            const storageInfo = document.getElementById('storageInfo');
+            
+            chrome.storage.local.get(null, (result) => {
+                let html = '<h3>Local Storage 内容:</h3>';
+                
+                if (Object.keys(result).length === 0) {
+                    html += '<div class="status info">存储为空</div>';
+                } else {
+                    for (const [key, value] of Object.entries(result)) {
+                        html += `<div class="status info"><strong>${key}:</strong> ${JSON.stringify(value)}</div>`;
+                    }
+                }
+                
+                storageInfo.innerHTML = html;
+            });
+            
+            chrome.storage.sync.get(null, (result) => {
+                let html = storageInfo.innerHTML;
+                html += '<h3>Sync Storage 内容:</h3>';
+                
+                if (Object.keys(result).length === 0) {
+                    html += '<div class="status info">同步存储为空</div>';
+                } else {
+                    for (const [key, value] of Object.entries(result)) {
+                        html += `<div class="status info"><strong>${key}:</strong> ${JSON.stringify(value)}</div>`;
+                    }
+                }
+                
+                storageInfo.innerHTML = html;
+            });
+        }
+
+        // 测试后台脚本
+        function testBackgroundScript() {
+            const results = document.getElementById('testResults');
+            
+            chrome.runtime.sendMessage({ action: 'getConfig' }, (response) => {
+                if (response && response.success) {
+                    results.innerHTML = '<div class="status success">✅ 后台脚本通信正常</div>';
+                } else {
+                    results.innerHTML = '<div class="status error">❌ 后台脚本通信失败</div>';
+                }
+            });
+        }
+
+        // 清除统计
+        function clearStats() {
+            if (confirm('确定要清除所有统计信息吗？')) {
+                chrome.runtime.sendMessage({ action: 'clearStats' }, (response) => {
+                    const results = document.getElementById('testResults');
+                    
+                    if (response && response.success) {
+                        results.innerHTML = '<div class="status success">✅ 统计信息已清除</div>';
+                        refreshStats();
+                    } else {
+                        results.innerHTML = '<div class="status error">❌ 清除统计失败</div>';
+                    }
+                });
+            }
+        }
+
+        // 页面加载时自动刷新统计
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshStats();
+            
+            // 检查Chrome API是否可用
+            if (typeof chrome === 'undefined' || !chrome.runtime) {
+                document.getElementById('testResults').innerHTML = 
+                    '<div class="status error">❌ Chrome API 不可用，请确保在扩展环境中运行</div>';
+            } else {
+                document.getElementById('testResults').innerHTML = 
+                    '<div class="status success">✅ Chrome API 可用，可以开始测试</div>';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+    "manifest_version": 3,
+    "name": "AI Image Downloader",
+    "version": "1.0.0",
+    "description": "在豆包、即梦等AI文生图平台中，为生成的图片添加下载按钮，支持配置下载路径和文件名规则",
+    
+    "permissions": [
+        "storage",
+        "downloads",
+        "activeTab",
+        "scripting"
+    ],
+    
+    "host_permissions": [
+        "https://*/*",
+        "http://*/*"
+    ],
+    
+    "background": {
+        "service_worker": "background.js"
+    },
+    
+    "content_scripts": [
+        {
+            "matches": [
+                "https://*/*",
+                "http://*/*"
+            ],
+            "js": ["content.js"],
+            "run_at": "document_end"
+        }
+    ],
+    
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "AI Image Downloader",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    
+    "web_accessible_resources": [
+        {
+            "resources": ["icons/*.png"],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}

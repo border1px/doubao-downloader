@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Downloader Enhanced - 详细设置</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖼️ 图片下载器 - 详细设置</h1>
+            <p class="subtitle">高级配置和下载管理</p>
+        </header>
+
+        <!-- Tab导航 -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="basic">基本设置</button>
+            <button class="tab-btn" data-tab="download">下载设置</button>
+            <button class="tab-btn" data-tab="websites">网站设置</button>
+            <button class="tab-btn" data-tab="advanced">高级设置</button>
+            <button class="tab-btn" data-tab="stats">统计信息</button>
+            <button class="tab-btn" data-tab="history">下载历史</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- 基本设置 Tab -->
+            <div class="tab-content active" id="basic">
+                <section class="settings-section">
+                    <h2>基本设置</h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="enabled">启用插件</label>
+                            <div class="switch-container">
+                                <label class="switch">
+                                    <input type="checkbox" id="enabled">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="switch-label">在支持的网站上启用图片下载功能</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="minWidth">最小图片宽度 (像素)</label>
+                            <input type="number" id="minWidth" min="50" max="2000" value="200">
+                            <p class="help-text">只有宽度大于此值的图片才会显示下载按钮</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 下载设置 Tab -->
+            <div class="tab-content" id="download">
+                <section class="settings-section">
+                    <h2>下载设置</h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="downloadPath">下载路径</label>
+                            <input type="text" id="downloadPath" placeholder="images">
+                            <p class="help-text">相对于浏览器下载文件夹的路径，如: images/ai_generated</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="fileNameTemplate">文件名模板</label>
+                            <input type="text" id="fileNameTemplate" placeholder="image_{timestamp}">
+                            <p class="help-text">
+                                可用变量: <code>{timestamp}</code> (时间戳), <code>{width}</code> (宽度), <code>{height}</code> (高度)
+                                <br>示例: <code>ai_image_{timestamp}_{width}x{height}</code>
+                            </p>
+                        </div>
+
+
+                    </div>
+                </section>
+                <section class="settings-section">
+                    <h2>图片压缩</h2>
+
+                    <div class="setting-item" style="margin-bottom:10px">
+                        <label for="compressionEnabled">启用图片压缩</label>
+                        <div class="switch-container">
+                            <label class="switch">
+                                <input type="checkbox" id="compressionEnabled">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="switch-label">使用TinyPNG API压缩图片（默认开启）</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="tinypngApiKey">TinyPNG API密钥</label>
+                        <input type="text" id="tinypngApiKey" placeholder="输入您的TinyPNG API密钥">
+                        <p class="help-text" style="margin-bottom:10px">
+                            获取API密钥: <a href="https://tinypng.com/developers" target="_blank">https://tinypng.com/developers</a><br>
+                            每月免费500次压缩，超出后需要付费
+                        </p>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="compressionQuality">压缩质量</label>
+                        <select id="compressionQuality">
+                            <option value="high">高质量（推荐）</option>
+                            <option value="medium">中等质量</option>
+                            <option value="low">低质量</option>
+                        </select>
+                        <p class="help-text">选择压缩质量，影响文件大小和图片质量</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 网站设置 Tab -->
+            <div class="tab-content" id="websites">
+                <section class="settings-section">
+                    <h2>支持的网站</h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="supportedDomains">域名列表</label>
+                            <textarea id="supportedDomains" rows="8" placeholder="每行一个域名，或使用 * 支持所有网站"></textarea>
+                            <p class="help-text">
+                                每行一个域名，支持子域名匹配。例如: doubao.com 会匹配 www.doubao.com<br>
+                                <strong>使用 * 可以支持所有网站</strong>
+                            </p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>预设网站</label>
+                            <div class="preset-buttons">
+                                <button class="preset-btn" data-preset="all-websites">所有网站 (*)</button>
+                                <button class="preset-btn" data-preset="ai-platforms">AI平台</button>
+                                <button class="preset-btn" data-preset="all-platforms">所有平台</button>
+                                <button class="preset-btn" data-preset="custom">自定义</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 高级设置 Tab -->
+            <div class="tab-content" id="advanced">
+                <section class="settings-section">
+                    <h2>高级设置</h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="buttonPosition">按钮位置</label>
+                            <select id="buttonPosition">
+                                <option value="top-right">右上角</option>
+                                <option value="top-left">左上角</option>
+                                <option value="bottom-right">右下角</option>
+                                <option value="bottom-left">左下角</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="buttonSize">按钮大小</label>
+                            <select id="buttonSize">
+                                <option value="small">小 (24px)</option>
+                                <option value="medium" selected>中 (32px)</option>
+                                <option value="large">大 (40px)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="buttonStyle">按钮样式</label>
+                            <select id="buttonStyle">
+                                <option value="default">默认</option>
+                                <option value="minimal">简约</option>
+                                <option value="colorful">彩色</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="showPreview">显示预览</label>
+                            <div class="switch-container">
+                                <label class="switch">
+                                    <input type="checkbox" id="showPreview">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="switch-label">下载前显示图片预览</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 统计信息 Tab -->
+            <div class="tab-content" id="stats">
+                <section class="settings-section">
+                    <h2>统计信息</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalDownloads">0</div>
+                            <div class="stat-label">总下载数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="todayDownloads">0</div>
+                            <div class="stat-label">今日下载</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="weekDownloads">0</div>
+                            <div class="stat-label">本周下载</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="monthDownloads">0</div>
+                            <div class="stat-label">本月下载</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-actions">
+                        <button id="clearStats" class="btn btn-danger">清除统计</button>
+                        <button id="exportStats" class="btn btn-secondary">导出统计</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 下载历史 Tab -->
+            <div class="tab-content" id="history">
+                <section class="settings-section">
+                    <h2>下载历史</h2>
+                    
+                    <div class="history-controls">
+                        <button id="refreshHistory" class="btn btn-primary">刷新</button>
+                        <button id="clearHistory" class="btn btn-danger">清除历史</button>
+                    </div>
+
+                    <div class="history-list" id="historyList">
+                        <div class="history-empty">暂无下载记录</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-actions">
+                <button id="saveSettings" class="btn btn-primary">保存设置</button>
+                <button id="resetSettings" class="btn btn-secondary">重置默认</button>
+                <button id="exportSettings" class="btn btn-outline">导出配置</button>
+                <button id="importSettings" class="btn btn-outline">导入配置</button>
+            </div>
+            <p class="footer-text">Image Downloader Enhanced v1.0.0</p>
+        </footer>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Downloader Enhanced</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            width: 380px;
+            min-width: 380px;
+            max-width: 380px;
+        }
+    </style>
+</head>
+<body data-extension-popup="true">
+    <div class="container">
+        <header class="header">
+            <h1>🖼️ 图片下载器</h1>
+            <p class="subtitle">在豆包、即梦等平台下载文生图</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 状态指示器 -->
+            <div class="status-section">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">正在检查状态...</span>
+                </div>
+            </div>
+
+            <!-- 快速设置 -->
+            <div class="quick-settings">
+                <h3>快速设置</h3>
+                
+                <div class="setting-item">
+                    <label class="switch">
+                        <input type="checkbox" id="enabledToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="setting-label">启用插件</span>
+                </div>
+
+                <div class="setting-item">
+                    <label for="minWidth">最小图片宽度:</label>
+                    <input type="number" id="minWidth" min="50" max="2000" value="200">
+                    <span class="unit">px</span>
+                </div>
+            </div>
+
+            <!-- 高级设置 -->
+            <div class="advanced-settings">
+                <h3>高级设置</h3>
+                
+                <div class="setting-item">
+                    <label for="downloadPath">下载路径:</label>
+                    <input type="text" id="downloadPath" placeholder="images">
+                    <small class="help-text">相对于下载文件夹的路径</small>
+                </div>
+
+                <div class="setting-item">
+                    <label for="fileNameTemplate">文件名模板:</label>
+                    <input type="text" id="fileNameTemplate" placeholder="image_{timestamp}">
+                    <small class="help-text">可用变量: {timestamp}, {width}, {height}</small>
+                </div>
+
+                <div class="setting-item">
+                    <label for="supportedDomains">支持的域名:</label>
+                    <textarea id="supportedDomains" rows="3" placeholder="每行一个域名"></textarea>
+                    <small class="help-text">每行一个域名，如: doubao.com</small>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="actions">
+                <button id="saveConfig" class="btn btn-primary">保存设置</button>
+                <button id="resetConfig" class="btn btn-secondary">重置默认</button>
+                <button id="openSettings" class="btn btn-outline">详细设置</button>
+            </div>
+
+            <!-- 统计信息 -->
+            <div class="stats">
+                <h3>统计信息</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalDownloads">0</span>
+                        <span class="stat-label">总下载数</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="todayDownloads">0</span>
+                        <span class="stat-label">今日下载</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>版本 1.0.0 | 支持豆包、即梦等平台</p>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

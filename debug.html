@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>插件调试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .debug-section {
+            background: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .debug-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .test-image {
+            width: 400px;
+            height: 300px;
+            border: 2px solid #ddd;
+            margin: 10px 0;
+            display: block;
+        }
+        
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Image Downloader Enhanced - 调试页面</h1>
+    
+    <div class="debug-section">
+        <h2>插件状态检查</h2>
+        <div id="pluginStatus" class="status info">正在检查插件状态...</div>
+        <div id="configStatus" class="status info">正在检查配置...</div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>测试图片</h2>
+        <p>将鼠标悬停在下面的图片上，应该会看到下载按钮：</p>
+        <img src="https://picsum.photos/800/600?random=1" alt="测试图片1" class="test-image">
+        <img src="https://picsum.photos/600/400?random=2" alt="测试图片2" class="test-image">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjNjY3ZWVhIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMTUwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CYXNlNjQgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg==" alt="Base64图片" class="test-image">
+    </div>
+    
+    <div class="debug-section">
+        <h2>调试日志</h2>
+        <div id="debugLog" class="log">等待日志...</div>
+        <button onclick="clearLog()">清除日志</button>
+    </div>
+    
+    <div class="debug-section">
+        <h2>手动测试</h2>
+        <button onclick="testPlugin()">测试插件功能</button>
+        <button onclick="checkImages()">检查图片状态</button>
+        <button onclick="reloadConfig()">重新加载配置</button>
+    </div>
+
+    <script>
+        let logContainer = document.getElementById('debugLog');
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            logEntry.style.color = type === 'error' ? '#dc3545' : type === 'success' ? '#28a745' : '#333';
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function clearLog() {
+            logContainer.innerHTML = '';
+        }
+        
+        function updateStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${type}`;
+        }
+        
+        function testPlugin() {
+            log('开始测试插件功能...');
+            
+            // 检查是否有下载按钮
+            const downloadButtons = document.querySelectorAll('button[title="下载图片"]');
+            if (downloadButtons.length > 0) {
+                updateStatus('pluginStatus', `✅ 插件运行正常 - 检测到 ${downloadButtons.length} 个下载按钮`, 'success');
+                log(`检测到 ${downloadButtons.length} 个下载按钮`, 'success');
+            } else {
+                updateStatus('pluginStatus', '❌ 插件未检测到下载按钮', 'error');
+                log('未检测到下载按钮', 'error');
+            }
+        }
+        
+        function checkImages() {
+            log('检查图片状态...');
+            const images = document.querySelectorAll('img');
+            images.forEach((img, index) => {
+                const width = img.naturalWidth || img.clientWidth || 0;
+                const processed = img.dataset.downloaderProcessed === 'true';
+                log(`图片 ${index + 1}: 宽度=${width}px, 已处理=${processed}, 源=${img.src.substring(0, 50)}...`);
+            });
+        }
+        
+        function reloadConfig() {
+            log('重新加载配置...');
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                chrome.runtime.sendMessage({ action: 'getConfig' }, (response) => {
+                    if (response && response.success) {
+                        log('配置加载成功', 'success');
+                        updateStatus('configStatus', '✅ 配置加载成功', 'success');
+                    } else {
+                        log('配置加载失败', 'error');
+                        updateStatus('configStatus', '❌ 配置加载失败', 'error');
+                    }
+                });
+            } else {
+                log('Chrome API 不可用', 'error');
+                updateStatus('configStatus', '❌ Chrome API 不可用', 'error');
+            }
+        }
+        
+        // 页面加载完成后自动检查
+        window.addEventListener('load', () => {
+            log('页面加载完成，开始自动检查...');
+            
+            // 检查Chrome API
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                log('Chrome API 可用', 'success');
+                updateStatus('pluginStatus', '✅ Chrome API 可用', 'success');
+                
+                // 加载配置
+                reloadConfig();
+                
+                // 延迟检查插件功能
+                setTimeout(() => {
+                    testPlugin();
+                    checkImages();
+                }, 2000);
+            } else {
+                log('Chrome API 不可用，可能不在扩展环境中运行', 'error');
+                updateStatus('pluginStatus', '❌ Chrome API 不可用', 'error');
+            }
+        });
+        
+        // 监听图片加载
+        document.addEventListener('DOMContentLoaded', () => {
+            const images = document.querySelectorAll('img');
+            images.forEach((img, index) => {
+                img.addEventListener('load', () => {
+                    log(`图片 ${index + 1} 加载完成: ${img.src.substring(0, 50)}...`);
+                });
+                
+                img.addEventListener('error', () => {
+                    log(`图片 ${index + 1} 加载失败: ${img.src.substring(0, 50)}...`, 'error');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

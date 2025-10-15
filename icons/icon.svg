@@ -1,0 +1,18 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="64" cy="64" r="60" fill="#667eea" stroke="#5a6fd8" stroke-width="4"/>
+  
+  <!-- 图片图标 -->
+  <rect x="32" y="28" width="64" height="48" rx="4" fill="white" stroke="#e9ecef" stroke-width="2"/>
+  
+  <!-- 图片内容 -->
+  <rect x="40" y="36" width="48" height="32" rx="2" fill="#f8f9fa"/>
+  <circle cx="48" cy="48" r="4" fill="#667eea"/>
+  <path d="M40 60L48 52L56 60L72 44L88 60V68H40V60Z" fill="#667eea"/>
+  
+  <!-- 下载箭头 -->
+  <path d="M64 80L64 100M64 100L56 92M64 100L72 92" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- 下载线 -->
+  <line x1="48" y1="80" x2="80" y2="80" stroke="white" stroke-width="3" stroke-linecap="round"/>
+</svg>
